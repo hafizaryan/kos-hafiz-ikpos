@@ -4,6 +4,7 @@ import { useCopy } from '../composables/useCopy.js'
 import { PHONE, PHONE_LABEL, EMAIL, WA_CEK, INSTAGRAM_URL } from '../data/site.js'
 
 const { copied, copy } = useCopy(PHONE)
+const { copied: emailCopied, copy: copyEmail } = useCopy(EMAIL)
 </script>
 
 <template>
@@ -31,8 +32,14 @@ const { copied, copy } = useCopy(PHONE)
               <span class="copy-text">{{ copied ? 'Tersalin!' : 'Salin' }}</span>
             </button>
           </div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a :href="'mailto:' + EMAIL">{{ EMAIL }}</a></div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Setiap hari · 24 jam</span></div>
+          <div class="contact-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <a :href="'mailto:' + EMAIL">{{ EMAIL }}</a>
+            <button type="button" class="btn-copy" :class="{ copied: emailCopied }" aria-label="Salin alamat email" @click="copyEmail">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span class="copy-text" aria-live="polite">{{ emailCopied ? 'Tersalin!' : 'Salin' }}</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

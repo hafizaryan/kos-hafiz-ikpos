@@ -1,4 +1,3 @@
-// Menambah kelas "in" saat elemen terlihat (threshold 0.12), sama seperti index.js lama.
 let observer
 
 function getObserver() {
@@ -8,11 +7,12 @@ function getObserver() {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add('in')
-            observer.unobserve(entry.target)
+          } else {
+            entry.target.classList.remove('in')
           }
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0, rootMargin: '0px 0px -24px 0px' },
     )
   }
   return observer
@@ -20,7 +20,7 @@ function getObserver() {
 
 export const vReveal = {
   mounted(el) {
-    if ('IntersectionObserver' in window) getObserver().observe(el)
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) getObserver().observe(el)
     else el.classList.add('in')
   },
   unmounted(el) {

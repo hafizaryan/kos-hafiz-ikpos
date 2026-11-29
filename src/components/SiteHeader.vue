@@ -4,6 +4,7 @@ import { useScrollSpy } from '../composables/useScrollSpy.js'
 import { SECTION_IDS, NAV_LINKS } from '../data/site.js'
 
 const menuOpen = ref(false)
+const entering = ref(false)
 const burger = ref(null)
 const nav = ref(null)
 const activeId = useScrollSpy(SECTION_IDS)
@@ -28,6 +29,7 @@ function onKeydown(e) {
 }
 
 onMounted(() => {
+  entering.value = true
   document.addEventListener('click', onDocClick)
   window.addEventListener('resize', onResize)
   document.addEventListener('keydown', onKeydown)
@@ -40,7 +42,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="site-header">
+  <header class="site-header" :class="{ 'nav-entering': entering }" @focusin="entering = false" @pointerdown="entering = false">
     <div class="wrap header-in">
       <a href="#beranda" class="brand" aria-label="Kos Hafiz Ikpos - beranda">
         <span class="brand-mark" aria-hidden="true"><img src="/brand-mark.webp" alt="" width="28" height="28" decoding="async"></span>
@@ -61,7 +63,6 @@ onBeforeUnmount(() => {
           <li v-for="link in NAV_LINKS" :key="link.id">
             <a :href="'#' + link.id" :class="{ active: activeId === link.id }" @click="closeMenu">{{ link.label }}</a>
           </li>
-          <li class="nav-sep" aria-hidden="true"></li>
           <li><a href="#kontak" class="nav-cta" :class="{ active: activeId === 'kontak' }" @click="closeMenu">Kontak</a></li>
         </ul>
       </nav>
