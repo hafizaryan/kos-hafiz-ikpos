@@ -1,10 +1,14 @@
 <script setup>
+import { onMounted, ref } from 'vue'
 import IconWhatsapp from './IconWhatsapp.vue'
 import { WA_CEK } from '../data/site.js'
+
+const entering = ref(false)
+onMounted(() => { entering.value = !window.location.hash || window.location.hash === '#beranda' })
 </script>
 
 <template>
-  <section class="hero" id="beranda">
+  <section class="hero" id="beranda" :class="{ 'hero-entering': entering }">
     <div class="wrap">
       <div class="hero-in">
         <div class="hero-copy">
@@ -19,13 +23,13 @@ import { WA_CEK } from '../data/site.js'
         </div>
         <div class="hero-gallery">
           <figure class="hero-photo hero-photo-featured">
-            <img src="/hero-exterior.webp" alt="Tampak depan bangunan Kos dan Kontrakan Hafiz Ikpos di Sibuhuan, Padang Lawas" width="1376" height="768" fetchpriority="high" decoding="sync">
+            <img v-skeleton src="/hero-exterior.webp" alt="Tampak depan bangunan Kos dan Kontrakan Hafiz Ikpos di Sibuhuan, Padang Lawas" width="1376" height="768" fetchpriority="high" decoding="sync">
           </figure>
           <figure class="hero-photo hero-photo-small">
-            <img src="/hero-room.webp" alt="Kamar kos bulanan dengan tempat tidur nyaman di Sibuhuan" width="1200" height="896" loading="lazy" decoding="async">
+            <img v-skeleton src="/hero-room.webp" alt="Kamar kos bulanan dengan tempat tidur nyaman di Sibuhuan" width="1200" height="896" loading="lazy" decoding="async">
           </figure>
           <figure class="hero-photo hero-photo-small">
-            <img src="/hero-interior.webp" alt="Interior kamar kos dan kamar mandi dalam Kos Hafiz Ikpos Sibuhuan" width="1200" height="896" loading="lazy" decoding="async">
+            <img v-skeleton src="/hero-interior.webp" alt="Interior kamar kos dan kamar mandi dalam Kos Hafiz Ikpos Sibuhuan" width="1200" height="896" loading="lazy" decoding="async">
           </figure>
         </div>
       </div>
