@@ -73,10 +73,6 @@
         "$type": "color",
         "$value": "{primitive.brown}"
       },
-      "tertiary": {
-        "$type": "color",
-        "$value": "{primitive.brown}"
-      },
       "link": {
         "$type": "color",
         "$value": "{primitive.brown}"
