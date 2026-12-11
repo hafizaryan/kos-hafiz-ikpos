@@ -20,6 +20,24 @@ onMounted(() => { entering.value = !window.location.hash || window.location.hash
               Cek harga &amp; kamar tersedia
             </a>
           </div>
+          <div class="hero-ornaments" aria-hidden="true">
+            <svg class="hero-ornament hero-ornament-key" viewBox="0 0 100 100" width="100" height="100" fill="none">
+              <circle cx="35" cy="32" r="19" />
+              <circle cx="35" cy="29" r="6" />
+              <path d="M35 51v34h14v-9h-8v-9h8v-9H35" />
+              <path class="hero-ornament-accent" d="M19 17C8 18 5 30 12 38" />
+            </svg>
+            <svg class="hero-ornament hero-ornament-home" viewBox="0 0 120 100" width="120" height="100" fill="none">
+              <path class="hero-ornament-accent" d="m13 43 47-31 47 31" />
+              <path d="m19 45 41-28 41 28M26 42v44h68V42M51 86V58h19v28M35 52h9v12h-9zM78 52h9v12h-9zM20 87h80" />
+              <path d="M76 24V13h12v19M64 73h1" />
+            </svg>
+            <svg class="hero-ornament hero-ornament-plant" viewBox="0 0 100 110" width="100" height="110" fill="none">
+              <path d="M50 76V36M50 59C28 60 20 45 24 33c17 0 28 10 26 26ZM50 44c-2-20 9-30 25-31 5 16-5 30-25 31Z" />
+              <path class="hero-ornament-accent" d="m32 77 5 25h27l5-25M29 76h43" />
+              <path d="m34 44 16 15m13-34L50 44" />
+            </svg>
+          </div>
         </div>
         <div class="hero-gallery">
           <figure class="hero-photo hero-photo-featured">
